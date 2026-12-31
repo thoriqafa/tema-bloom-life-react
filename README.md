@@ -42,6 +42,7 @@ dashboard KPI, serta template halaman **dashboard admin**, **login**, dan
 
 - [`docs/usage.md`](docs/usage.md) — cara memakai tokens dan komponen di proyek lain.
 - [`docs/accessibility.md`](docs/accessibility.md) — panduan kontras, fokus, keyboard, dan reduced motion.
+- [`docs/responsive.md`](docs/responsive.md) — breakpoint, perilaku komponen di mobile, dan target sentuh.
 
 ## Cara pakai
 
@@ -99,6 +100,11 @@ sebagai referensi historis; wajah utama library adalah struktur di atas.
   tidak hanya dibedakan oleh warna.
 - **Motion terukur** — transisi halus 120–320ms, tanpa efek memantul; nonaktif
   saat pengguna meminta reduced motion.
+- **Responsive & reactive** — mobile-first dari lebar 320px: navigasi drawer +
+  nav bawah di ≤1024px, tabel menjadi kartu dan modal menjadi bottom sheet
+  (swipe untuk menutup) di ≤640px, target sentuh minimal 44px, input 16px
+  agar iOS tidak zoom otomatis, safe-area notch, dan layout menyesuaikan
+  saat resize/rotasi. Detail di [`docs/responsive.md`](docs/responsive.md).
 
 ## Lisensi
 

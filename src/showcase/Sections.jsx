@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   Badge, Button, Card, Checkbox, ConfirmDialog, EmptyState, Input, Modal,
@@ -86,7 +86,35 @@ import { Button, Input, Table, Badge } from 'tema-bloom-life-react'
   )
 }
 
+function useViewportWidth() {
+  const [width, setWidth] = useState(() => window.innerWidth)
+  useEffect(() => {
+    let raf = 0
+    const onResize = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => setWidth(window.innerWidth))
+    }
+    window.addEventListener('resize', onResize)
+    window.addEventListener('orientationchange', onResize)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('orientationchange', onResize)
+    }
+  }, [])
+  return width
+}
+
+function breakpointLabel(width) {
+  if (width <= 480) return 'mobile kecil (≤480px)'
+  if (width <= 640) return 'mobile (≤640px)'
+  if (width <= 768) return 'tablet kecil (≤768px)'
+  if (width <= 1024) return 'tablet / drawer (≤1024px)'
+  return 'desktop (>1024px)'
+}
+
 export function FoundationsSection() {
+  const viewportWidth = useViewportWidth()
   return (
     <div className="section" style={{ marginTop: 8 }}>
       <h2>Foundations</h2>
@@ -125,6 +153,35 @@ export function FoundationsSection() {
         {[4, 8, 12, 16, 20, 24, 32, 40, 48, 64].map((s) => (
           <div className="space-row" key={s}><span>space-{s / 4} · {s}px</span><div className="space-bar" style={{ width: s * 3 }} /></div>
         ))}
+      </div>
+
+      <h3>Responsivitas & breakpoint</h3>
+      <p>
+        Library ini mobile-first dan reaktif terhadap perubahan ukuran layar maupun orientasi.
+        Coba ubah ukuran jendela atau putar HP Anda — indikator ini dan layout di sekitarnya
+        menyesuaikan secara langsung.
+      </p>
+      <div className="demo">
+        <div className="demo__row">
+          <span className="viewport-badge" aria-live="polite">
+            Lebar viewport: {viewportWidth}px · {breakpointLabel(viewportWidth)}
+          </span>
+        </div>
+        <div className="grid grid--2" style={{ marginTop: 16 }}>
+          <Card title="≤1024px — navigasi drawer">
+            <p style={{ margin: 0, color: 'var(--bloom-text-secondary)', lineHeight: 1.65 }}>
+              Sidebar menjadi drawer geser (hamburger, swipe kiri untuk menutup) plus nav bawah
+              dengan target sentuh besar dan safe-area.
+            </p>
+          </Card>
+          <Card title="≤640px — komponen mobile">
+            <p style={{ margin: 0, color: 'var(--bloom-text-secondary)', lineHeight: 1.65 }}>
+              Tabel menjadi kartu bertumpuk berlabel, modal menjadi bottom sheet yang bisa
+              di-swipe ke bawah, form satu kolom, input 16px agar iOS tidak zoom otomatis,
+              dan semua target sentuh minimal 44px.
+            </p>
+          </Card>
+        </div>
       </div>
 
       <h3>Radius, elevation & motion</h3>
@@ -275,7 +332,7 @@ export function PatternsSection({ toast }) {
       <div className="toolbar">
         <Input label="Cari karyawan" placeholder="Nama atau jabatan…" value={query}
           onChange={(e) => { setQuery(e.target.value); setPage(1) }} />
-        <div style={{ minWidth: 200 }}>
+        <div className="toolbar__select">
           <Select label="Departemen" placeholder="Semua departemen" value={dept}
             onChange={(e) => { setDept(e.target.value); setPage(1) }}
             options={[...new Set(employees.map((e) => e.department))].map((d) => ({ value: d, label: d }))} />
@@ -332,9 +389,9 @@ export function TemplatesSection({ toast }) {
 
       <h3>Template — Dashboard admin</h3>
       <div className="template-frame">
-        <div className="b-topbar">
+        <div className="b-topbar template-topbar">
           <b>◆ Bloom Admin</b>
-          <span style={{ color: 'var(--bloom-text-muted)', fontSize: 13 }}>Overview</span>
+          <span className="template-topbar__page" style={{ color: 'var(--bloom-text-muted)', fontSize: 13 }}>Overview</span>
           <div className="b-topbar__spacer" />
           <Badge tone="success" dot>Sistem normal</Badge>
           <Button size="sm" variant="secondary" onClick={() => toast('info', 'Ekspor dimulai', 'Laporan sedang disiapkan.')}>Ekspor</Button>

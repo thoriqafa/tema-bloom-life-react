@@ -1,6 +1,8 @@
 /**
  * Table — columns: [{ key, label, align?: 'left'|'right', render?: (row) => node }]
  * rows: array of objects; rowKey: key field name (default 'id').
+ * Responsive: di layar <=640px tabel berubah menjadi kartu bertumpuk
+ * (label kolom tampil dari data-label), tanpa scroll horizontal.
  */
 export function Table({ columns, rows, rowKey = 'id', caption }) {
   return (
@@ -18,7 +20,7 @@ export function Table({ columns, rows, rowKey = 'id', caption }) {
           {rows.map((row) => (
             <tr key={row[rowKey]}>
               {columns.map((c) => (
-                <td key={c.key} className={c.align === 'right' ? 'b-table__num' : undefined}>
+                <td key={c.key} data-label={c.label} className={c.align === 'right' ? 'b-table__num' : undefined}>
                   {c.render ? c.render(row) : row[c.key]}
                 </td>
               ))}

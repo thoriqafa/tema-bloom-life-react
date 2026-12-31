@@ -18,10 +18,18 @@ const TITLES = {
   overview: 'Overview', foundations: 'Foundations & Tokens', components: 'Components',
   patterns: 'Patterns', templates: 'Templates',
 }
+const MOBILE_NAV = [
+  { id: 'overview', label: 'Overview', icon: '◆' },
+  { id: 'foundations', label: 'Tokens', icon: '◐' },
+  { id: 'components', label: 'Komponen', icon: '▦' },
+  { id: 'patterns', label: 'Patterns', icon: '▤' },
+  { id: 'templates', label: 'Template', icon: '▧' },
+]
 
 export default function App() {
   const [page, setPage] = useState(() => (location.hash || '#overview').slice(1) in TITLES ? location.hash.slice(1) : 'overview')
-  const [dark, setDark] = useState(false)
+  const [dark, setDark] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false)
+  const [drawer, setDrawer] = useState(false)
   const [toasts, setToasts] = useState([])
   const toastId = useRef(0)
 
@@ -33,9 +41,36 @@ export default function App() {
 
   const go = useCallback((id) => {
     setPage(id)
+    setDrawer(false)
     history.replaceState(null, '', `#${id}`)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
+
+  // Reaktif: tombol back/forward dan perubahan hash manual
+  useEffect(() => {
+    const onHash = () => {
+      const id = location.hash.slice(1)
+      if (id in TITLES) setPage(id)
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  // Drawer: tutup saat layar melebar melewati breakpoint, Escape, dan kunci scroll
+  useEffect(() => {
+    if (!drawer) return
+    const mq = window.matchMedia('(min-width: 1025px)')
+    const onMq = (e) => { if (e.matches) setDrawer(false) }
+    const onKey = (e) => { if (e.key === 'Escape') setDrawer(false) }
+    mq.addEventListener('change', onMq)
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      mq.removeEventListener('change', onMq)
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [drawer])
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
@@ -49,7 +84,7 @@ export default function App() {
             <div className="docs-logo" aria-hidden="true">B</div>
             <div>
               <h1>Bloom Enterprise</h1>
-              <p>Design Assets · v2.0</p>
+              <p>Design Assets · v2.1</p>
             </div>
           </div>
           <Sidebar sections={NAV} value={page} onChange={go} label="Dokumentasi design system" />
@@ -60,12 +95,25 @@ export default function App() {
 
         <div className="docs-main">
           <Topbar
-            left={<Breadcrumb items={[{ label: 'Bloom Enterprise' }, { label: TITLES[page] }]} />}
+            left={(
+              <>
+                <button
+                  className="docs-menu-btn"
+                  aria-label="Buka menu navigasi"
+                  aria-expanded={drawer}
+                  onClick={() => setDrawer(true)}
+                >☰</button>
+                <span className="docs-breadcrumb-root">
+                  <Breadcrumb items={[{ label: 'Bloom Enterprise' }, { label: TITLES[page] }]} />
+                </span>
+                <b className="docs-page-title">{TITLES[page]}</b>
+              </>
+            )}
             right={(
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                <a className="b-btn b-btn--ghost b-btn--sm" href="https://github.com/thoriqafa/tema-bloom-life-react" target="_blank" rel="noreferrer">GitHub ↗</a>
-                <Button variant="secondary" size="sm" onClick={() => setDark((d) => !d)} aria-pressed={dark}>
-                  {dark ? '☀ Terang' : '☾ Gelap'}
+              <div className="topbar-actions">
+                <a className="b-btn b-btn--ghost b-btn--sm topbar-github" href="https://github.com/thoriqafa/tema-bloom-life-react" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <Button variant="secondary" size="sm" onClick={() => setDark((d) => !d)} aria-pressed={dark} aria-label="Ganti tema terang/gelap">
+                  {dark ? '☀' : '☾'}<span className="topbar-theme-label">{dark ? ' Terang' : ' Gelap'}</span>
                 </Button>
               </div>
             )}
@@ -93,12 +141,54 @@ export default function App() {
         </div>
 
         <nav className="mobile-nav" aria-label="Navigasi dokumentasi">
-          {Object.entries(TITLES).map(([id, label]) => (
+          {MOBILE_NAV.map(({ id, label, icon }) => (
             <button key={id} aria-current={page === id ? 'page' : undefined} onClick={() => go(id)}>
-              {label.split(' ')[0]}
+              <span className="mobile-nav__icon" aria-hidden="true">{icon}</span>
+              {label}
             </button>
           ))}
         </nav>
+
+        <AnimatePresence>
+          {drawer && (
+            <>
+              <motion.div
+                className="docs-drawer-backdrop"
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                onClick={() => setDrawer(false)}
+              />
+              <motion.aside
+                className="docs-drawer"
+                role="dialog" aria-modal="true" aria-label="Menu navigasi"
+                initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }}
+                transition={{ duration: 0.26, ease: [0.2, 0, 0, 1] }}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={{ left: 0.6, right: 0 }}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x < -80 || info.velocity.x < -500) setDrawer(false)
+                }}
+              >
+                <div className="docs-drawer__head">
+                  <div className="docs-brand" style={{ borderBottom: 'none', marginBottom: 0, padding: 0 }}>
+                    <div className="docs-logo" aria-hidden="true">B</div>
+                    <div>
+                      <h1>Bloom Enterprise</h1>
+                      <p>Design Assets · v2.1</p>
+                    </div>
+                  </div>
+                  <button className="b-icon-btn" aria-label="Tutup menu" onClick={() => setDrawer(false)}>✕</button>
+                </div>
+                <Sidebar sections={NAV} value={page} onChange={go} label="Dokumentasi design system" />
+                <div className="docs-drawer__note">
+                  Asset design untuk website & aplikasi enterprise: tokens, komponen React, pola, dan template.
+                  Geser menu ini ke kiri untuk menutup.
+                </div>
+              </motion.aside>
+            </>
+          )}
+        </AnimatePresence>
         <Toasts items={toasts} onDismiss={(id) => setToasts((t) => t.filter((x) => x.id !== id))} />
       </div>
     </MotionConfig>

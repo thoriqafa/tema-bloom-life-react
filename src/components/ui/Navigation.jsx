@@ -49,9 +49,9 @@ export function Pagination({ page, totalPages, onChange }) {
     <nav className="b-pagination" aria-label="Pagination">
       <button className="b-page" disabled={page <= 1} onClick={() => onChange(page - 1)} aria-label="Halaman sebelumnya">‹</button>
       {pages.map((p, i) => p === '…'
-        ? <span key={`e${i}`} aria-hidden="true">…</span>
+        ? <span key={`e${i}`} className="b-page__ellipsis" aria-hidden="true">…</span>
         : (
-          <button key={p} className="b-page" aria-current={p === page ? 'page' : undefined} onClick={() => onChange(p)}>
+          <button key={p} className="b-page b-page--num" aria-current={p === page ? 'page' : undefined} onClick={() => onChange(p)}>
             {p}
           </button>
         ))}
