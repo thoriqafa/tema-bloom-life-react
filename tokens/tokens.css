@@ -1,0 +1,51 @@
+/* Bloom Enterprise Design Assets — design tokens (CSS custom properties)
+   Usage: import this file once at your app root, then reference var(--bloom-*).
+   Dark mode: add data-theme="dark" on <html> or any container. */
+:root {
+  --bloom-brand-50:#faf5fb; --bloom-brand-100:#f3e8f5; --bloom-brand-200:#e5cdea;
+  --bloom-brand-300:#d0a3d9; --bloom-brand-400:#b471c2; --bloom-brand-500:#9649a6;
+  --bloom-brand-600:#7c3489; --bloom-brand-700:#652a6f; --bloom-brand-800:#54245c;
+  --bloom-brand-900:#471f4e; --bloom-brand-950:#2c0f33;
+  --bloom-neutral-0:#fff; --bloom-neutral-50:#f8f9fb; --bloom-neutral-100:#eef0f4;
+  --bloom-neutral-200:#dde1e9; --bloom-neutral-300:#c3cad6; --bloom-neutral-400:#98a2b5;
+  --bloom-neutral-500:#6f7a8f; --bloom-neutral-600:#556075; --bloom-neutral-700:#434c5e;
+  --bloom-neutral-800:#2c3342; --bloom-neutral-900:#1b202c; --bloom-neutral-950:#11151f;
+  --bloom-success-50:#ecfdf3; --bloom-success-500:#12a150; --bloom-success-600:#0c7f3f; --bloom-success-700:#0a6533;
+  --bloom-warning-50:#fffaeb; --bloom-warning-500:#dc8a03; --bloom-warning-600:#b96e02; --bloom-warning-700:#945702;
+  --bloom-danger-50:#fef3f2; --bloom-danger-500:#d92d20; --bloom-danger-600:#b42318; --bloom-danger-700:#912018;
+  --bloom-info-50:#eff6ff; --bloom-info-500:#2470d8; --bloom-info-600:#175cb3; --bloom-info-700:#144a8f;
+
+  --bloom-bg:#f8f9fb; --bloom-surface:#fff; --bloom-surface-muted:#eef0f4;
+  --bloom-border:#dde1e9; --bloom-border-strong:#c3cad6;
+  --bloom-text:#1b202c; --bloom-text-secondary:#556075; --bloom-text-muted:#6f7a8f;
+  --bloom-primary:#7c3489; --bloom-primary-hover:#652a6f; --bloom-on-primary:#fff;
+  --bloom-primary-soft:#f3e8f5; --bloom-focus:#9649a6;
+
+  --bloom-font-sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bloom-font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bloom-text-xs:12px; --bloom-text-sm:13px; --bloom-text-base:14px; --bloom-text-md:16px;
+  --bloom-text-lg:18px; --bloom-text-xl:20px; --bloom-text-2xl:24px; --bloom-text-3xl:30px; --bloom-text-4xl:36px;
+
+  --bloom-space-1:4px; --bloom-space-2:8px; --bloom-space-3:12px; --bloom-space-4:16px;
+  --bloom-space-5:20px; --bloom-space-6:24px; --bloom-space-8:32px; --bloom-space-10:40px;
+  --bloom-space-12:48px; --bloom-space-16:64px;
+  --bloom-radius-sm:6px; --bloom-radius-md:8px; --bloom-radius-lg:12px; --bloom-radius-xl:16px; --bloom-radius-full:9999px;
+  --bloom-shadow-sm:0 1px 2px rgb(17 21 31/.06);
+  --bloom-shadow-md:0 4px 12px rgb(17 21 31/.08),0 1px 3px rgb(17 21 31/.06);
+  --bloom-shadow-lg:0 16px 40px rgb(17 21 31/.14),0 4px 12px rgb(17 21 31/.08);
+  --bloom-duration-fast:120ms; --bloom-duration-base:200ms; --bloom-duration-slow:320ms;
+  --bloom-ease:cubic-bezier(.2,0,0,1);
+}
+[data-theme="dark"] {
+  --bloom-bg:#11151f; --bloom-surface:#1b202c; --bloom-surface-muted:#2c3342;
+  --bloom-border:#434c5e; --bloom-border-strong:#556075;
+  --bloom-text:#f8f9fb; --bloom-text-secondary:#c3cad6; --bloom-text-muted:#98a2b5;
+  --bloom-primary:#d0a3d9; --bloom-primary-hover:#e5cdea; --bloom-on-primary:#2c0f33;
+  --bloom-primary-soft:#471f4e; --bloom-focus:#d0a3d9;
+  --bloom-shadow-sm:0 1px 2px rgb(0 0 0/.4);
+  --bloom-shadow-md:0 4px 12px rgb(0 0 0/.45);
+  --bloom-shadow-lg:0 16px 40px rgb(0 0 0/.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --bloom-duration-fast:0ms; --bloom-duration-base:0ms; --bloom-duration-slow:0ms; }
+}

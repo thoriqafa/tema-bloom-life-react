@@ -1,8 +1,20 @@
 {
   "name": "tema-bloom-life-react",
-  "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "description": "Bloom Enterprise Design Assets — design tokens, komponen UI React, patterns, dan template halaman untuk website dan aplikasi enterprise.",
   "type": "module",
+  "license": "MIT",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./tokens/tokens.css": "./tokens/tokens.css",
+    "./tokens/tokens.json": "./tokens/tokens.json",
+    "./tokens/colors.json": "./tokens/colors.json",
+    "./tokens/typography.json": "./tokens/typography.json",
+    "./tokens/spacing.json": "./tokens/spacing.json",
+    "./tokens/tailwind.preset.js": "./tokens/tailwind.preset.js",
+    "./ui.css": "./src/components/ui/ui.css"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -16,5 +28,6 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
     "vite": "^5.4.11"
-  }
+  },
+  "keywords": ["design-system", "design-tokens", "ui-components", "react", "enterprise", "tailwind"]
 }
