@@ -16,16 +16,20 @@ export const employees = [
 export const statusTone = { Aktif: 'success', Cuti: 'warning', Probation: 'info' }
 export const rupiah = (n) => 'Rp' + n.toLocaleString('id-ID')
 
+export const nocturneScale = [
+  ['ink', '#070b0a'], ['bone', '#eef2ea'], ['chlorophyll', '#b8e62e'],
+  ['aurora', '#2ee6a8'], ['ultraviolet', '#8b7bff'], ['amber', '#ffb224'],
+]
 export const brandScale = [
-  ['brand-50', '#faf5fb'], ['brand-100', '#f3e8f5'], ['brand-200', '#e5cdea'], ['brand-300', '#d0a3d9'],
-  ['brand-400', '#b471c2'], ['brand-500', '#9649a6'], ['brand-600', '#7c3489'], ['brand-700', '#652a6f'],
-  ['brand-800', '#54245c'], ['brand-900', '#471f4e'], ['brand-950', '#2c0f33'],
+  ['brand-50', '#e9fdf4'], ['brand-100', '#d2fae8'], ['brand-200', '#a7f3d5'], ['brand-300', '#6ee9bc'],
+  ['brand-400', '#2ee6a8'], ['brand-500', '#14c98d'], ['brand-600', '#0c9a6c'], ['brand-700', '#0a7a56'],
+  ['brand-800', '#0a5c42'], ['brand-900', '#083d2d'], ['brand-950', '#052219'],
 ]
 export const neutralScale = [
-  ['neutral-50', '#f8f9fb'], ['neutral-100', '#eef0f4'], ['neutral-200', '#dde1e9'], ['neutral-300', '#c3cad6'],
-  ['neutral-400', '#98a2b5'], ['neutral-500', '#6f7a8f'], ['neutral-600', '#556075'], ['neutral-700', '#434c5e'],
-  ['neutral-800', '#2c3342'], ['neutral-900', '#1b202c'], ['neutral-950', '#11151f'],
+  ['neutral-50', '#f1f0e8'], ['neutral-100', '#e9e7db'], ['neutral-200', '#d8dcd0'], ['neutral-300', '#b9c4b6'],
+  ['neutral-400', '#84968b'], ['neutral-500', '#5f7268'], ['neutral-600', '#4c5f55'], ['neutral-700', '#33453b'],
+  ['neutral-800', '#1c2a23'], ['neutral-900', '#101814'], ['neutral-950', '#070b0a'],
 ]
 export const semanticScale = [
-  ['success-600', '#0c7f3f'], ['warning-600', '#b96e02'], ['danger-600', '#b42318'], ['info-600', '#175cb3'],
+  ['success-600', '#0c9a6c'], ['warning-600', '#c77f02'], ['danger-600', '#c62f35'], ['info-600', '#6f5df0'],
 ]

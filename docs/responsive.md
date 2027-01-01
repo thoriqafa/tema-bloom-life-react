@@ -49,3 +49,7 @@ Token breakpoint dasar tersedia di `tokens/spacing.json`
 Buka showcase di HP atau perkecil jendela browser. Halaman **Foundations**
 memiliki indikator lebar viewport dan breakpoint aktif yang berubah secara
 langsung saat ukuran layar berubah.
+
+## Nocturne v3
+
+Navigasi bawah mobile menjadi dock melayang kelopak dengan status aktif benang aurora. Adegan gulir sinematik di Overview memakai panggung terpaku 340vh (gulir sebagai tombol putar, lapisan berlabel berpisah lalu menyatu); pada `prefers-reduced-motion` adegan menjadi statis. Breakpoint dan target sentuh v2.1 dipertahankan.

@@ -82,3 +82,7 @@ npm run dev
 
 Showcase adalah dokumentasi interaktif library ini: Foundations, Components,
 Patterns, dan Templates, dengan mode terang/gelap dan navigasi mobile.
+
+## Bloom Nocturne v3
+
+Mode gelap Nocturne adalah wajah utama showcase (`data-theme="dark"` pada `<html>`); mode terang Bone adalah default token tanpa atribut. Token khas: `--bloom-aurora-thread` (gradien benang aurora), `--bloom-radius-petal` (30px 6px 30px 6px), `--bloom-font-serif`. Komponen lama tetap kompatibel karena nama token `--bloom-*` dipertahankan.

@@ -1,44 +1,136 @@
 {
   "spacing": {
-    "0": { "$value": "0px", "$type": "dimension" },
-    "1": { "$value": "4px", "$type": "dimension" },
-    "2": { "$value": "8px", "$type": "dimension" },
-    "3": { "$value": "12px", "$type": "dimension" },
-    "4": { "$value": "16px", "$type": "dimension" },
-    "5": { "$value": "20px", "$type": "dimension" },
-    "6": { "$value": "24px", "$type": "dimension" },
-    "8": { "$value": "32px", "$type": "dimension" },
-    "10": { "$value": "40px", "$type": "dimension" },
-    "12": { "$value": "48px", "$type": "dimension" },
-    "16": { "$value": "64px", "$type": "dimension" }
+    "0": {
+      "$value": "0px",
+      "$type": "dimension"
+    },
+    "1": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "2": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "3": {
+      "$value": "12px",
+      "$type": "dimension"
+    },
+    "4": {
+      "$value": "16px",
+      "$type": "dimension"
+    },
+    "5": {
+      "$value": "20px",
+      "$type": "dimension"
+    },
+    "6": {
+      "$value": "24px",
+      "$type": "dimension"
+    },
+    "8": {
+      "$value": "32px",
+      "$type": "dimension"
+    },
+    "10": {
+      "$value": "40px",
+      "$type": "dimension"
+    },
+    "12": {
+      "$value": "48px",
+      "$type": "dimension"
+    },
+    "16": {
+      "$value": "64px",
+      "$type": "dimension"
+    }
   },
   "radius": {
-    "sm": { "$value": "6px", "$type": "dimension" },
-    "md": { "$value": "8px", "$type": "dimension" },
-    "lg": { "$value": "12px", "$type": "dimension" },
-    "xl": { "$value": "16px", "$type": "dimension" },
-    "full": { "$value": "9999px", "$type": "dimension" }
+    "petal": {
+      "$value": "30px 6px 30px 6px",
+      "$type": "dimension"
+    },
+    "petalSm": {
+      "$value": "18px 5px 18px 5px",
+      "$type": "dimension"
+    },
+    "sm": {
+      "$value": "12px 4px 12px 4px",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "18px 5px 18px 5px",
+      "$type": "dimension"
+    },
+    "lg": {
+      "$value": "26px 6px 26px 6px",
+      "$type": "dimension"
+    },
+    "xl": {
+      "$value": "34px 8px 34px 8px",
+      "$type": "dimension"
+    },
+    "full": {
+      "$value": "9999px",
+      "$type": "dimension"
+    }
   },
   "shadow": {
-    "sm": { "$value": "0 1px 2px rgb(17 21 31 / 0.06)", "$type": "shadow" },
-    "md": { "$value": "0 4px 12px rgb(17 21 31 / 0.08), 0 1px 3px rgb(17 21 31 / 0.06)", "$type": "shadow" },
-    "lg": { "$value": "0 16px 40px rgb(17 21 31 / 0.14), 0 4px 12px rgb(17 21 31 / 0.08)", "$type": "shadow" }
+    "sm": {
+      "$value": "0 1px 2px rgb(17 21 31 / 0.06)",
+      "$type": "shadow"
+    },
+    "md": {
+      "$value": "0 4px 12px rgb(17 21 31 / 0.08), 0 1px 3px rgb(17 21 31 / 0.06)",
+      "$type": "shadow"
+    },
+    "lg": {
+      "$value": "0 16px 40px rgb(17 21 31 / 0.14), 0 4px 12px rgb(17 21 31 / 0.08)",
+      "$type": "shadow"
+    }
   },
   "motion": {
     "duration": {
-      "fast": { "$value": "120ms", "$type": "duration" },
-      "base": { "$value": "200ms", "$type": "duration" },
-      "slow": { "$value": "320ms", "$type": "duration" }
+      "fast": {
+        "$value": "160ms",
+        "$type": "duration"
+      },
+      "base": {
+        "$value": "280ms",
+        "$type": "duration"
+      },
+      "slow": {
+        "$value": "480ms",
+        "$type": "duration"
+      }
     },
     "easing": {
-      "standard": { "$value": "cubic-bezier(0.2, 0, 0, 1)", "$type": "cubicBezier" },
-      "exit": { "$value": "cubic-bezier(0.4, 0, 1, 1)", "$type": "cubicBezier" }
+      "standard": {
+        "$value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "$type": "cubicBezier"
+      },
+      "exit": {
+        "$value": "cubic-bezier(0.4, 0, 1, 1)",
+        "$type": "cubicBezier"
+      }
     }
   },
   "breakpoint": {
-    "sm": { "$value": "640px", "$type": "dimension" },
-    "md": { "$value": "768px", "$type": "dimension" },
-    "lg": { "$value": "1024px", "$type": "dimension" },
-    "xl": { "$value": "1280px", "$type": "dimension" }
+    "sm": {
+      "$value": "640px",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "768px",
+      "$type": "dimension"
+    },
+    "lg": {
+      "$value": "1024px",
+      "$type": "dimension"
+    },
+    "xl": {
+      "$value": "1280px",
+      "$type": "dimension"
+    }
   }
 }

@@ -4,7 +4,8 @@ import {
   Badge, Button, Card, Checkbox, ConfirmDialog, EmptyState, Input, Modal,
   Pagination, Select, Skeleton, StatCard, Switch, Table, Tabs, Textarea,
 } from '../components/ui/index.js'
-import { brandScale, employees, neutralScale, rupiah, semanticScale, statusTone } from './data.js'
+import { brandScale, employees, neutralScale, nocturneScale, rupiah, semanticScale, statusTone } from './data.js'
+import Cinematic from './Cinematic.jsx'
 
 const fade = {
   initial: { opacity: 0, y: 14 },
@@ -34,11 +35,12 @@ export function OverviewSection({ go }) {
   return (
     <>
       <div className="hero">
-        <span className="hero__eyebrow">Design System Asset Library</span>
-        <h2>Bloom Enterprise Design Assets</h2>
+        <span className="hero__eyebrow">Bloom Enterprise · Nocturne v3</span>
+        <h2>Antarmuka yang <span className="it">hidup</span> di malam hari.</h2>
         <p>
-          Kumpulan asset design profesional untuk membangun website dan aplikasi enterprise:
-          design tokens, komponen UI React yang reusable, pola layout, dan template halaman —
+          Bukan lagi kartu putih di atas abu-abu. Bloom Nocturne adalah design system
+          enterprise berlapis kaca gelap, benang aurora yang mengalir antar komponen,
+          dan geometri kelopak — tokens, komponen React, pola, dan template yang
           konsisten, aksesibel, dan siap dipakai di proyek nyata.
         </p>
         <div className="hero__actions">
@@ -46,13 +48,16 @@ export function OverviewSection({ go }) {
           <Button size="lg" variant="secondary" onClick={() => go('foundations')}>Design tokens</Button>
           <Button size="lg" variant="ghost" onClick={() => go('templates')}>Template halaman →</Button>
         </div>
+        <div className="hero__thread" aria-hidden="true" />
       </div>
+
+      <Cinematic />
 
       <motion.div className="grid grid--4 section" {...fade}>
         <StatCard label="Komponen UI" value="18" delta="React" deltaNote="siap impor" />
         <StatCard label="Design tokens" value="90+" delta="JSON + CSS" deltaNote="+ Tailwind preset" />
         <StatCard label="Template halaman" value="3" delta="Dashboard, login," deltaNote="pengaturan" />
-        <StatCard label="Mode tampilan" value="2" delta="Terang & gelap" deltaNote="via data-theme" />
+        <StatCard label="Mode tampilan" value="2" delta="Nocturne & Bone" deltaNote="via data-theme" />
       </motion.div>
 
       <div className="section">
@@ -60,7 +65,7 @@ export function OverviewSection({ go }) {
         <p>Empat lapisan asset yang bisa dipakai terpisah atau sekaligus, mengikuti struktur design system enterprise pada umumnya.</p>
         <div className="grid grid--2">
           {[
-            ['Foundations & Tokens', 'Palet warna brand plum yang dimatangkan, netral profesional, warna semantik, skala tipografi, spacing 4pt, radius, elevation, dan motion. Tersedia sebagai JSON (format W3C design tokens), CSS custom properties, dan Tailwind preset.'],
+            ['Foundations & Tokens', 'Tinta hijau-hitam dan tulang, empat warna hidup aurora, geometri kelopak, tipografi editorial serif/sans/mono, spacing 4pt, elevation strata, dan motion refined. Tersedia sebagai JSON (format W3C design tokens), CSS custom properties, dan Tailwind preset.'],
             ['Komponen UI React', 'Button, form controls, Badge, Card, StatCard, Table, Tabs, Modal, Toast, Sidebar, Topbar, Breadcrumb, Pagination, EmptyState, dan Skeleton — dengan variant, state, dan aksesibilitas bawaan.'],
             ['Patterns', 'Pola enterprise yang sudah terangkai: form data dengan validasi, data table dengan pencarian, filter, dan pagination, serta dashboard KPI.'],
             ['Templates', 'Template halaman utuh siap adaptasi: dashboard admin, halaman login, dan halaman pengaturan akun/organisasi.'],
@@ -120,12 +125,16 @@ export function FoundationsSection() {
       <h2>Foundations</h2>
       <p className="lead">Nilai dasar design system. Semua token tersedia di <code>tokens/</code> sebagai JSON, CSS custom properties (<code>--bloom-*</code>), dan Tailwind preset.</p>
 
-      <h3>Warna brand — Plum</h3>
-      <p>Identitas Bloom yang dimatangkan untuk konteks enterprise. <code>brand-600</code> adalah warna primary di mode terang; <code>brand-300</code> di mode gelap.</p>
+      <h3>Warna identitas — Nocturne</h3>
+      <p>Empat warna hidup di atas tinta hijau-hitam dan tulang. Gradiennya — benang aurora — bukan dekorasi: ia menandai aksi utama, status aktif, dan arah gerak di seluruh sistem.</p>
+      <Swatches scale={nocturneScale} />
+
+      <h3>Skala brand — Aurora</h3>
+      <p>Skala turunan aurora untuk state dan permukaan. <code>brand-700</code> adalah primary di mode terang Bone; aurora penuh menjadi primary di mode gelap Nocturne.</p>
       <Swatches scale={brandScale} />
 
       <h3>Warna netral</h3>
-      <p>Untuk teks, latar, border, dan permukaan. Teks utama memakai <code>neutral-900</code> di atas <code>neutral-50</code>.</p>
+      <p>Netral tinta–tulang untuk teks, latar, border, dan permukaan strata.</p>
       <Swatches scale={neutralScale} />
 
       <h3>Warna semantik</h3>
@@ -138,7 +147,7 @@ export function FoundationsSection() {
       </div></div>
 
       <h3>Tipografi</h3>
-      <p>Font sans <b>Inter</b> dengan fallback system-ui; mono <b>JetBrains Mono</b> untuk kode dan angka tabular. Ukuran dasar antarmuka 14px.</p>
+      <p>Tipografi editorial tiga suara: serif <b>Georgia</b> untuk judul dan angka besar, sans <b>Inter</b> untuk antarmuka, mono <b>JetBrains Mono</b> untuk label dan data tabular. Kontras skala yang berani.</p>
       <div className="demo">
         {[['text-4xl / 36px', 36, 700, 'Judul halaman'], ['text-3xl / 30px', 30, 700, 'Judul section'],
           ['text-2xl / 24px', 24, 600, 'Judul kartu besar'], ['text-xl / 20px', 20, 600, 'Subjudul'],
@@ -186,9 +195,9 @@ export function FoundationsSection() {
 
       <h3>Radius, elevation & motion</h3>
       <div className="grid grid--3">
-        <Card title="Radius"><p style={{ margin: 0, color: 'var(--bloom-text-secondary)' }}>sm 6px · md 8px · lg 12px · xl 16px · full. Kontrol memakai md, kartu lg, modal xl.</p></Card>
-        <Card title="Elevation"><p style={{ margin: 0, color: 'var(--bloom-text-secondary)' }}>shadow-sm untuk kartu, shadow-md untuk dropdown, shadow-lg untuk modal dan toast.</p></Card>
-        <Card title="Motion"><p style={{ margin: 0, color: 'var(--bloom-text-secondary)' }}>120/200/320ms dengan easing cubic-bezier(.2,0,0,1). Halus dan profesional, menghormati prefers-reduced-motion.</p></Card>
+        <Card title="Radius kelopak"><p style={{ margin: 0, color: 'var(--bloom-text-secondary)' }}>Geometri khas Nocturne: radius asimetris 30/6 — satu sudut membulat penuh, satu nyaris siku — di semua permukaan, dari tombol sampai modal.</p></Card>
+        <Card title="Elevation strata"><p style={{ margin: 0, color: 'var(--bloom-text-secondary)' }}>Permukaan kaca berlapis dengan bayangan dalam dan cahaya aurora halus; shadow-sm/md/lg untuk kartu, dropdown, modal.</p></Card>
+        <Card title="Motion"><p style={{ margin: 0, color: 'var(--bloom-text-secondary)' }}>160/280/480ms dengan easing cubic-bezier(.22,1,.36,1). Cair dan refined, tanpa memantul, menghormati prefers-reduced-motion.</p></Card>
       </div>
     </div>
   )
@@ -283,7 +292,7 @@ export function ComponentsSection({ toast }) {
       <Modal open={modal} onClose={() => setModal(false)} title="Detail persetujuan"
         footer={<><Button variant="secondary" onClick={() => setModal(false)}>Tutup</Button>
           <Button onClick={() => { setModal(false); toast('success', 'Disetujui', 'Pengajuan telah disetujui.') }}>Setujui</Button></>}>
-        Modal terpusat dengan backdrop, tombol Escape untuk menutup, dan animasi masuk yang halus.
+        Di HP modal menjadi sheet kelopak yang naik dari bawah dan bisa di-swipe; di layar lebar ia kartu melayang di tengah. Escape untuk menutup.
         Gunakan untuk keputusan yang membutuhkan fokus penuh dari pengguna.
       </Modal>
       <ConfirmDialog open={confirm} onClose={() => setConfirm(false)} danger
@@ -390,7 +399,7 @@ export function TemplatesSection({ toast }) {
       <h3>Template — Dashboard admin</h3>
       <div className="template-frame">
         <div className="b-topbar template-topbar">
-          <b>◆ Bloom Admin</b>
+          <b>✿ Bloom Nocturne Admin</b>
           <span className="template-topbar__page" style={{ color: 'var(--bloom-text-muted)', fontSize: 13 }}>Overview</span>
           <div className="b-topbar__spacer" />
           <Badge tone="success" dot>Sistem normal</Badge>
@@ -415,7 +424,7 @@ export function TemplatesSection({ toast }) {
           <Card className="login-card">
             <div style={{ textAlign: 'center', marginBottom: 20 }}>
               <div className="docs-logo" style={{ margin: '0 auto 12px' }}>B</div>
-              <h3 style={{ margin: '0 0 4px', fontSize: 20 }}>Masuk ke Bloom Enterprise</h3>
+              <h3 style={{ margin: '0 0 4px', fontSize: 20, fontFamily: 'var(--bloom-font-serif)', fontWeight: 400 }}>Masuk ke Bloom Nocturne</h3>
               <p style={{ margin: 0, color: 'var(--bloom-text-secondary)', fontSize: 13 }}>Gunakan akun kerja Anda untuk melanjutkan.</p>
             </div>
             <div style={{ display: 'grid', gap: 14 }}>

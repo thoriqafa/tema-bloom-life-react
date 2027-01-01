@@ -28,7 +28,7 @@ const MOBILE_NAV = [
 
 export default function App() {
   const [page, setPage] = useState(() => (location.hash || '#overview').slice(1) in TITLES ? location.hash.slice(1) : 'overview')
-  const [dark, setDark] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false)
+  const [dark, setDark] = useState(true) // Nocturne adalah wajah utama; Bone via toggle
   const [drawer, setDrawer] = useState(false)
   const [toasts, setToasts] = useState([])
   const toastId = useRef(0)
@@ -83,8 +83,8 @@ export default function App() {
           <div className="docs-brand">
             <div className="docs-logo" aria-hidden="true">B</div>
             <div>
-              <h1>Bloom Enterprise</h1>
-              <p>Design Assets · v2.1</p>
+              <h1>Bloom <em>Nocturne</em></h1>
+              <p>Enterprise Assets · v3.0</p>
             </div>
           </div>
           <Sidebar sections={NAV} value={page} onChange={go} label="Dokumentasi design system" />
@@ -104,7 +104,7 @@ export default function App() {
                   onClick={() => setDrawer(true)}
                 >☰</button>
                 <span className="docs-breadcrumb-root">
-                  <Breadcrumb items={[{ label: 'Bloom Enterprise' }, { label: TITLES[page] }]} />
+                  <Breadcrumb items={[{ label: 'Bloom Nocturne' }, { label: TITLES[page] }]} />
                 </span>
                 <b className="docs-page-title">{TITLES[page]}</b>
               </>
@@ -113,7 +113,7 @@ export default function App() {
               <div className="topbar-actions">
                 <a className="b-btn b-btn--ghost b-btn--sm topbar-github" href="https://github.com/thoriqafa/tema-bloom-life-react" target="_blank" rel="noreferrer">GitHub ↗</a>
                 <Button variant="secondary" size="sm" onClick={() => setDark((d) => !d)} aria-pressed={dark} aria-label="Ganti tema terang/gelap">
-                  {dark ? '☀' : '☾'}<span className="topbar-theme-label">{dark ? ' Terang' : ' Gelap'}</span>
+                  {dark ? '☀' : '☾'}<span className="topbar-theme-label">{dark ? ' Bone' : ' Nocturne'}</span>
                 </Button>
               </div>
             )}
@@ -136,7 +136,7 @@ export default function App() {
             </AnimatePresence>
           </main>
           <footer className="docs-footer">
-            Bloom Enterprise Design Assets — design tokens, komponen UI React, patterns & templates untuk website enterprise. Lisensi MIT.
+            Bloom Nocturne — enterprise design assets: tokens, komponen UI React, patterns & templates. Mode gelap Nocturne, mode terang Bone. Lisensi MIT.
           </footer>
         </div>
 
@@ -174,8 +174,8 @@ export default function App() {
                   <div className="docs-brand" style={{ borderBottom: 'none', marginBottom: 0, padding: 0 }}>
                     <div className="docs-logo" aria-hidden="true">B</div>
                     <div>
-                      <h1>Bloom Enterprise</h1>
-                      <p>Design Assets · v2.1</p>
+                      <h1>Bloom <em>Nocturne</em></h1>
+                      <p>Enterprise Assets · v3.0</p>
                     </div>
                   </div>
                   <button className="b-icon-btn" aria-label="Tutup menu" onClick={() => setDrawer(false)}>✕</button>

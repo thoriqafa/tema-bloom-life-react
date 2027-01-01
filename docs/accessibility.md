@@ -51,3 +51,7 @@ Library ini dirancang mengikuti WCAG 2.2 AA sebagai target minimum.
 3. Pastikan setiap status berwarna memiliki label teks.
 4. Uji dengan reduced motion aktif.
 5. Uji zoom 200% — layout tidak boleh kehilangan konten atau fungsi.
+
+## Nocturne v3
+
+Fokus keyboard memakai ring aurora; teks di atas benang aurora memakai tinta gelap `#08110b`. Status tidak hanya dibedakan warna (label mono + titik berdenyut). Animasi medan aurora, logo berputar, dan adegan gulir nonaktif pada `prefers-reduced-motion`.
