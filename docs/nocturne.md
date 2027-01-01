@@ -26,3 +26,10 @@ yang sudah memakai library ini mendapat identitas Nocturne dengan memperbarui
 `tokens/` dan `ui.css`. Token baru: `--bloom-chlorophyll`, `--bloom-aurora`,
 `--bloom-ultraviolet`, `--bloom-amber`, `--bloom-ink`, `--bloom-bone`,
 `--bloom-aurora-thread`, `--bloom-radius-petal(-sm)`, `--bloom-font-serif`.
+
+## v3.0.1 — perbaikan QA mobile
+
+Hasil uji visual mobile (390×844 dan 360×800) diperbaiki: tombol hero
+kembali setinggi tombol (54px), judul fase sinematik 02–03 tidak lagi
+tertutup kartu lapisan (sebaran lapisan dikecilkan di layar kecil),
+eyebrow hero satu baris, dan gap toolbar Patterns dirapatkan.

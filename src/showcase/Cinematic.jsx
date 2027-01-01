@@ -66,8 +66,9 @@ export default function Cinematic() {
       layerRefs.current.forEach((el, i) => {
         if (!el) return
         const spread = i - 1.5
-        const y = spread * apart * 64 + (1 - apart) * i * 7
-        const x = spread * apart * 14
+        const spreadY = window.innerWidth < 640 ? 34 : 64
+        const y = spread * apart * spreadY + (1 - apart) * i * 7
+        const x = spread * apart * (window.innerWidth < 640 ? 8 : 14)
         const rot = spread * apart * 2.4
         const sc = 1 - Math.abs(spread) * apart * 0.045 - (3 - i) * 0.012 * (1 - apart)
         el.style.transform = `translate3d(${x}px,${y}px,0) rotate(${rot}deg) scale(${sc})`

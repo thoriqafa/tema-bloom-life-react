@@ -1,7 +1,7 @@
 {
   "name": "tema-bloom-life-react",
-  "version": "3.0.0",
-  "description": "Bloom Nocturne \u2014 enterprise design assets: design tokens, komponen UI React, patterns, dan template halaman dengan identitas aurora dan geometri kelopak.",
+  "version": "3.0.1",
+  "description": "Bloom Nocturne — enterprise design assets: design tokens, komponen UI React, patterns, dan template halaman dengan identitas aurora dan geometri kelopak.",
   "type": "module",
   "license": "MIT",
   "main": "src/index.js",
